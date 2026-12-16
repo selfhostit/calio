@@ -5,6 +5,9 @@ What changed in each release of calio. Installs update to the newest release; se
 
 ## Unreleased
 
+- Go 1.27.5 and golang.org/x/net 0.64.0 (with x/crypto 0.60.0, x/sync 0.25.0, x/sys
+  0.50.0 and x/text 0.44.0), which fix GO-2026-7037, GO-2026-7038, GO-2026-7039,
+  GO-2026-7049, GO-2026-7051 and GO-2026-7052.
 - Moving things on the calendar is easier. In the month view on a computer, drag an entry to
   another day; in the form, change the start and the end moves with it, so a trip keeps its
   nights and a dinner its hours, or use −1 day, +1 day and +1 week. Each move ends with a
