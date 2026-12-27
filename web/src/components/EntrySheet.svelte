@@ -246,11 +246,11 @@
         class="flex items-start gap-2 rounded-2xl bg-zinc-50 p-3 text-sm text-zinc-600 dark:bg-zinc-800/50 dark:text-zinc-300"
       >
         <Icon name="repeat" class="mt-0.5 size-4 shrink-0" />
-        <span
-          >From <b>{source.name}</b>. You can move it here, and it stays moved until the event
+        <span>
+          From <b>{source.name}</b>. You can move it here, and it stays moved until the event
           changes there; then its title, times, place and notes follow {source.name} again. What you add
-          here always stays.</span
-        >
+          here always stays.
+        </span>
       </p>
     {/if}
     {#if choices.length > 1}
@@ -290,8 +290,8 @@
 
     <WhenFields bind:when moves={!!editing}>
       <div class="grid grid-cols-2 gap-2">
-        <label
-          >Repeats
+        <label>
+          Repeats
           <select bind:value={repeat}>
             {#each REPEATS as r (r.repeat)}<option value={r.repeat}>{r.label}</option>{/each}
           </select>
@@ -332,8 +332,10 @@
               class="rounded-lg py-2 text-sm font-semibold transition {sitterStatus === s.status
                 ? 'bg-white shadow-sm dark:bg-zinc-700'
                 : 'text-zinc-500'}"
-              onclick={() => (sitterStatus = s.status)}>{s.label}</button
+              onclick={() => (sitterStatus = s.status)}
             >
+              {s.label}
+            </button>
           {/each}
         </div>
       </div>
@@ -352,8 +354,10 @@
             class="inline-flex items-center gap-1 self-start text-sm font-medium text-brand-600 dark:text-brand-400"
             href={mapLink(location)}
             target="_blank"
-            rel="noopener noreferrer"><Icon name="pin" class="size-4" /> Open in Google Maps</a
+            rel="noopener noreferrer"
           >
+            <Icon name="pin" class="size-4" /> Open in Google Maps
+          </a>
         {/if}
       </div>
     {/if}
@@ -387,9 +391,9 @@
         <input type="checkbox" bind:checked={needSitter} />
         <span class="flex-1">
           <span class="block font-semibold">The pets need a sitter</span>
-          <span class="block text-xs font-normal text-zinc-500"
-            >Adds pet sitting for the same dates.</span
-          >
+          <span class="block text-xs font-normal text-zinc-500">
+            Adds pet sitting for the same dates.
+          </span>
         </span>
         <Icon name="paw" class="size-5 text-amber-600 dark:text-amber-300" />
       </label>
@@ -418,10 +422,9 @@
             class="btn-secondary gap-1.5 self-start px-3 py-2 text-sm"
             onclick={toShoppa}
             disabled={shoppaBusy}
-            ><Icon name="send" class="size-4" />{shoppaBusy
-              ? 'Sending…'
-              : `Send ${toBuy} to Shoppa`}</button
           >
+            <Icon name="send" class="size-4" />{shoppaBusy ? 'Sending…' : `Send ${toBuy} to Shoppa`}
+          </button>
         {:else if shoppa && !editing && shopping.length}
           <p class="text-xs text-zinc-500">Once it's added, you can send this list to Shoppa.</p>
         {/if}
@@ -436,16 +439,18 @@
             type="button"
             class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400"
             onclick={() => (showChecklist = true)}
-            ><Icon name="check" class="size-4" /> Add a checklist</button
           >
+            <Icon name="check" class="size-4" /> Add a checklist
+          </button>
         {/if}
         {#if !showShopping}
           <button
             type="button"
             class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400"
             onclick={() => (showShopping = true)}
-            ><Icon name="cart" class="size-4" /> Add a shopping list</button
           >
+            <Icon name="cart" class="size-4" /> Add a shopping list
+          </button>
         {/if}
       </div>
     {/if}
@@ -464,12 +469,14 @@
           class="btn-secondary text-red-600 dark:text-red-400"
           onclick={remove}
           disabled={busy}
-          aria-label="Delete"><Icon name="trash" /></button
+          aria-label="Delete"
         >
+          <Icon name="trash" />
+        </button>
       {/if}
-      <button class="btn-primary flex-1" disabled={busy}
-        >{busy ? 'Saving…' : editing ? 'Save' : 'Add'}</button
-      >
+      <button class="btn-primary flex-1" disabled={busy}>
+        {busy ? 'Saving…' : editing ? 'Save' : 'Add'}
+      </button>
     </div>
   </form>
 

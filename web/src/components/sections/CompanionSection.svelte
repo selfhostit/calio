@@ -132,9 +132,9 @@
     <label class="card flex-row items-center justify-between gap-3 py-3">
       <span class="flex flex-col">
         <span class="font-semibold">Evening reminder</span>
-        <span class="text-xs font-normal text-zinc-500 dark:text-zinc-400"
-          >At 8 pm, if habits are left. Needs notifications on (Settings).</span
-        >
+        <span class="text-xs font-normal text-zinc-500 dark:text-zinc-400">
+          At 8 pm, if habits are left. Needs notifications on (Settings).
+        </span>
       </span>
       <input
         type="checkbox"

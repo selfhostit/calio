@@ -82,16 +82,18 @@
       <Avatar person={author} />
       <div class="min-w-0 flex-1">
         <p class="flex items-baseline gap-2 text-xs text-zinc-500">
-          <span class="font-semibold text-zinc-800 dark:text-zinc-200"
-            >{mine ? 'You' : firstName(author) || 'Someone'}</span
-          >
+          <span class="font-semibold text-zinc-800 dark:text-zinc-200">
+            {mine ? 'You' : firstName(author) || 'Someone'}
+          </span>
           <span>{ago(c.created, now)}</span>
           {#if mine || session.isOwner}
             <button
               class="ml-auto text-zinc-400 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-red-600"
               onclick={() => remove(c)}
-              aria-label="Delete comment"><Icon name="trash" class="size-3.5" /></button
+              aria-label="Delete comment"
             >
+              <Icon name="trash" class="size-3.5" />
+            </button>
           {/if}
         </p>
         <p
@@ -117,9 +119,9 @@
           e.currentTarget.form?.requestSubmit();
         }
       }}></textarea>
-    <button class="btn-primary shrink-0 px-3" disabled={busy || !text.trim()} aria-label="Send"
-      ><Icon name="send" /></button
-    >
+    <button class="btn-primary shrink-0 px-3" disabled={busy || !text.trim()} aria-label="Send">
+      <Icon name="send" />
+    </button>
   </form>
   {#if error}<p class="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>{/if}
 </section>

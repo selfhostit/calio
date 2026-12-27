@@ -36,8 +36,10 @@
       <button
         class="grid size-9 place-items-center rounded-full bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
         onclick={onclose}
-        aria-label="Close"><Icon name="close" class="size-4" /></button
+        aria-label="Close"
       >
+        <Icon name="close" class="size-4" />
+      </button>
     </header>
     <div class="overflow-y-auto px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       {@render children()}

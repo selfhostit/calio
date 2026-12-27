@@ -63,14 +63,16 @@
         {/each}
       </div>
       {#if session.isOwner}
-        <button class="btn-secondary self-start px-3 py-2 text-sm" onclick={onpeople}
-          >Add or remove people</button
-        >
+        <button class="btn-secondary self-start px-3 py-2 text-sm" onclick={onpeople}>
+          Add or remove people
+        </button>
         <p class="text-zinc-500">
           Everything else is in the <a
             class="text-brand-600 underline dark:text-brand-400"
-            href="/_/">admin page</a
-          >.
+            href="/_/"
+          >
+            admin page
+          </a>.
         </p>
       {/if}
     </section>

@@ -31,15 +31,16 @@
       class="grid size-10 shrink-0 place-items-center rounded-xl {done
         ? 'bg-amber-100 text-amber-700 dark:bg-amber-400/20 dark:text-amber-200'
         : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'}"
-      ><Icon name={habit.icon} class="size-5" /></span
     >
+      <Icon name={habit.icon} class="size-5" />
+    </span>
     <span class="min-w-0">
-      <span class="block truncate font-semibold {done ? 'text-zinc-500 line-through' : ''}"
-        >{habit.title}</span
-      >
-      <span class="block truncate text-xs text-zinc-500 dark:text-zinc-400"
-        >{skipped ? 'Skipped today' : scheduleLabel(habit)}</span
-      >
+      <span class="block truncate font-semibold {done ? 'text-zinc-500 line-through' : ''}">
+        {habit.title}
+      </span>
+      <span class="block truncate text-xs text-zinc-500 dark:text-zinc-400">
+        {skipped ? 'Skipped today' : scheduleLabel(habit)}
+      </span>
     </span>
   </button>
   {#if due}

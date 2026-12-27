@@ -54,10 +54,11 @@
               : 'border border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800'}"
             disabled={p.cheered}
             onclick={() => cheer(p.companion.user)}
-            ><Icon name="heart" class="size-4 {p.cheered ? 'fill-current' : ''}" />{p.cheered
-              ? 'Cheered'
-              : 'Cheer on'}</button
           >
+            <Icon name="heart" class="size-4 {p.cheered ? 'fill-current' : ''}" />{p.cheered
+              ? 'Cheered'
+              : 'Cheer on'}
+          </button>
         </li>
       {/each}
     </ul>

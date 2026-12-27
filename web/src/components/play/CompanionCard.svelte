@@ -75,9 +75,9 @@
         moment={moment?.kind ?? null}
       />
       {#each hearts as h (h)}
-        <span class="heart pointer-events-none absolute top-6 left-1/2 text-rose-500"
-          ><Icon name="heart" class="size-6 fill-current" /></span
-        >
+        <span class="heart pointer-events-none absolute top-6 left-1/2 text-rose-500">
+          <Icon name="heart" class="size-6 fill-current" />
+        </span>
       {/each}
     </button>
     <div class="flex min-w-0 flex-1 flex-col gap-2">
@@ -106,22 +106,25 @@
         <Icon name="berry" class="size-4" />{progress.berries}<span class="sr-only"> berries</span>
         {#key gained?.id}
           {#if gained}
-            <span class="gain pointer-events-none absolute -top-1 right-0 text-rose-600"
-              >+{gained.n}</span
-            >
+            <span class="gain pointer-events-none absolute -top-1 right-0 text-rose-600">
+              +{gained.n}
+            </span>
           {/if}
         {/key}
       </span>
       {#if progress.streak > 1}
         <span
           class="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-1 text-orange-700 dark:bg-orange-400/20 dark:text-orange-200"
-          ><Icon name="flame" class="size-4" />{progress.streak} days in a row</span
         >
+          <Icon name="flame" class="size-4" />{progress.streak} days in a row
+        </span>
       {/if}
       <button
         class="ml-auto inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-3 py-1 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
-        onclick={onshop}><Icon name="bag" class="size-4" />Shop</button
+        onclick={onshop}
       >
+        <Icon name="bag" class="size-4" />Shop
+      </button>
     </div>
     {#if progress.next_stage}
       <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
@@ -144,9 +147,9 @@
           style="width: {share * 100}%"
         ></div>
       </div>
-      <span class="shrink-0 font-medium text-zinc-600 dark:text-zinc-300"
-        >{done} of {due} today</span
-      >
+      <span class="shrink-0 font-medium text-zinc-600 dark:text-zinc-300">
+        {done} of {due} today
+      </span>
     </div>
   {/if}
 </section>

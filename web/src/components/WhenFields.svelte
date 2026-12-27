@@ -43,22 +43,22 @@
 
   {#if when.allDay}
     <div class="grid grid-cols-2 gap-2">
-      <label
-        >From <input
+      <label>
+        From <input
           type="date"
           value={when.startDay}
           required
           onchange={(e) => e.currentTarget.value && (when = withStart(when, e.currentTarget.value))}
-        /></label
-      >
-      <label
-        >Until <input
+        />
+      </label>
+      <label>
+        Until <input
           type="date"
           value={when.endDay}
           min={when.startDay}
           onchange={(e) => (when = { ...when, endDay: e.currentTarget.value || when.startDay })}
-        /></label
-      >
+        />
+      </label>
     </div>
   {:else}
     <div class="flex flex-col gap-2">
@@ -81,9 +81,9 @@
             e.currentTarget.value && (when = withStart(when, when.startDay, e.currentTarget.value))}
         />
       </div>
-      <span class="text-sm font-medium"
-        >Ends <span class="font-normal text-zinc-500">(optional)</span></span
-      >
+      <span class="text-sm font-medium">
+        Ends <span class="font-normal text-zinc-500">(optional)</span>
+      </span>
       <div class="grid grid-cols-[1fr_auto] gap-2">
         <input
           type="date"
@@ -116,8 +116,9 @@
               class="inline-flex items-center gap-1 rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 transition hover:border-zinc-300 active:scale-95 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
               aria-label="Move {m.label}"
               onclick={() => (when = shifted(when, m.days))}
-              ><Icon name={m.days < 0 ? 'left' : 'right'} class="size-3" />{m.short}</button
             >
+              <Icon name={m.days < 0 ? 'left' : 'right'} class="size-3" />{m.short}
+            </button>
           {/each}
         </div>
       {/if}

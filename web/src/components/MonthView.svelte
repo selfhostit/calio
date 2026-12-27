@@ -116,12 +116,12 @@
       {monthName.format(new Date(year, month, 1))}
     </h2>
     <button class="btn-secondary px-3 py-2 text-sm" onclick={goToday}>Today</button>
-    <button class="btn-secondary size-10 p-0" onclick={() => move(-1)} aria-label="Previous month"
-      ><Icon name="left" /></button
-    >
-    <button class="btn-secondary size-10 p-0" onclick={() => move(1)} aria-label="Next month"
-      ><Icon name="right" /></button
-    >
+    <button class="btn-secondary size-10 p-0" onclick={() => move(-1)} aria-label="Previous month">
+      <Icon name="left" />
+    </button>
+    <button class="btn-secondary size-10 p-0" onclick={() => move(1)} aria-label="Next month">
+      <Icon name="right" />
+    </button>
   </div>
 
   <div
@@ -166,8 +166,10 @@
                 ? 'bg-brand-600 font-semibold text-white'
                 : inMonth
                   ? 'font-medium'
-                  : 'text-zinc-300 dark:text-zinc-600'}">{dateOf(day).getDate()}</span
+                  : 'text-zinc-300 dark:text-zinc-600'}"
             >
+              {dateOf(day).getDate()}
+            </span>
             {#each layout[w].lanes[i] as e, lane (lane)}
               {#if e}
                 {@const [first, last] = span(e)}
@@ -196,8 +198,9 @@
             {#if layout[w].more[i]}
               <span
                 class="pointer-events-none relative px-1.5 text-[10px] font-semibold text-zinc-400"
-                >+{layout[w].more[i]}</span
               >
+                +{layout[w].more[i]}
+              </span>
             {/if}
           </div>
         {/each}
@@ -209,8 +212,10 @@
     <h3 class="font-semibold">{longDayLabel(selected)}</h3>
     <button
       class="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400"
-      onclick={() => onadd(selected)}><Icon name="plus" class="size-4" /> Add</button
+      onclick={() => onadd(selected)}
     >
+      <Icon name="plus" class="size-4" /> Add
+    </button>
   </div>
   {#if dayEntries.length}
     <div class="-mx-3 flex flex-col">

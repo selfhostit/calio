@@ -38,8 +38,9 @@
     <p class="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
       <span
         class="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-1 font-semibold text-rose-700 dark:bg-rose-400/20 dark:text-rose-200"
-        ><Icon name="berry" class="size-4" />{berries}</span
       >
+        <Icon name="berry" class="size-4" />{berries}
+      </span>
       berries to spend. Every habit done earns one, a whole day three more.
     </p>
     {#if error}<p class="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>{/if}
@@ -61,8 +62,9 @@
               disabled={busy === i.id}
               aria-pressed={owned.equipped}
               onclick={() => act(i, () => play.wear(i, !owned.equipped))}
-              >{owned.equipped ? 'Wearing' : 'Put on'}</button
             >
+              {owned.equipped ? 'Wearing' : 'Put on'}
+            </button>
           {:else}
             <button
               class="inline-flex w-full items-center justify-center gap-1 rounded-xl border px-3 py-2 text-sm font-semibold transition disabled:opacity-50 {berries >=
@@ -71,8 +73,9 @@
                 : 'border-zinc-200 text-zinc-500 dark:border-zinc-700'}"
               disabled={busy === i.id || berries < i.price}
               onclick={() => act(i, () => play.buy(i))}
-              ><Icon name="berry" class="size-4" />{i.price}</button
             >
+              <Icon name="berry" class="size-4" />{i.price}
+            </button>
           {/if}
         </li>
       {/each}

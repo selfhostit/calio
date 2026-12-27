@@ -64,19 +64,19 @@
           <Icon name={calendar.look(e).icon} />
         </span>
         <button class="min-w-0 flex-1 text-left" onclick={() => onopen(e)}>
-          <span class="block font-semibold text-zinc-900 dark:text-zinc-100"
-            >Sitter needed: {e.title}</span
-          >
-          <span class="block text-sm text-zinc-600 dark:text-zinc-400"
-            >{whenLabel(e)} · starts {inDays(span(e)[0], calendar.today)}{e.sitter_status ===
+          <span class="block font-semibold text-zinc-900 dark:text-zinc-100">
+            Sitter needed: {e.title}
+          </span>
+          <span class="block text-sm text-zinc-600 dark:text-zinc-400">
+            {whenLabel(e)} · starts {inDays(span(e)[0], calendar.today)}{e.sitter_status ===
               'asked' && e.sitter
               ? ` · asked ${e.sitter}`
-              : ''}</span
-          >
+              : ''}
+          </span>
         </button>
-        <button class="btn-secondary shrink-0 px-3 py-2 text-sm" onclick={() => book(e)}
-          >Booked</button
-        >
+        <button class="btn-secondary shrink-0 px-3 py-2 text-sm" onclick={() => book(e)}>
+          Booked
+        </button>
       </div>
     {/each}
   </section>
@@ -104,24 +104,27 @@
     <div class="flex gap-2">
       <span
         class="grid size-12 -rotate-6 place-items-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-300"
-        ><Icon name="sparkle" /></span
       >
+        <Icon name="sparkle" />
+      </span>
       <span
         class="grid size-12 place-items-center rounded-2xl bg-amber-50 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300"
-        ><Icon name="paw" /></span
       >
+        <Icon name="paw" />
+      </span>
       <span
         class="grid size-12 rotate-6 place-items-center rounded-2xl bg-teal-50 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300"
-        ><Icon name="plane" /></span
       >
+        <Icon name="plane" />
+      </span>
     </div>
     <p class="mt-2 text-lg font-semibold">Nothing coming up</p>
     <p class="text-sm text-zinc-500">
       Add a dinner, a trip, or the days someone needs to look after the pets or the kids.
     </p>
     <button class="btn-primary mt-2" onclick={onadd}>Add something</button>
-    <button class="text-sm font-medium text-brand-600 dark:text-brand-400" onclick={onimport}
-      >or import from Google, Outlook or Apple Calendar</button
-    >
+    <button class="text-sm font-medium text-brand-600 dark:text-brand-400" onclick={onimport}>
+      or import from Google, Outlook or Apple Calendar
+    </button>
   </div>
 {/if}

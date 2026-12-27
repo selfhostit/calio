@@ -147,8 +147,10 @@
             <button
               type="button"
               class="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 px-3 py-1.5 text-sm text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-              onclick={() => useTemplate(t)}><Icon name={t.icon} class="size-4" />{t.title}</button
+              onclick={() => useTemplate(t)}
             >
+              <Icon name={t.icon} class="size-4" />{t.title}
+            </button>
           {/each}
         </div>
       {/if}
@@ -175,8 +177,10 @@
               class="grid size-9 place-items-center rounded-xl border transition {icon === name
                 ? 'border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-400'
                 : 'border-zinc-200 text-zinc-500 dark:border-zinc-700'}"
-              onclick={() => (icon = name)}><Icon {name} class="size-4.5" /></button
+              onclick={() => (icon = name)}
             >
+              <Icon {name} class="size-4.5" />
+            </button>
           {/each}
         </div>
       </div>
@@ -203,8 +207,10 @@
                   type="button"
                   class="text-zinc-400 hover:text-red-600"
                   onclick={() => (removed = [...removed, name])}
-                  aria-label="Remove {fileLabel(name)}"><Icon name="close" class="size-4" /></button
+                  aria-label="Remove {fileLabel(name)}"
                 >
+                  <Icon name="close" class="size-4" />
+                </button>
               </li>
             {/each}
             {#each added as f, i (i)}
@@ -215,8 +221,10 @@
                   type="button"
                   class="text-zinc-400 hover:text-red-600"
                   onclick={() => (added = added.filter((_, j) => j !== i))}
-                  aria-label="Remove {f.name}"><Icon name="close" class="size-4" /></button
+                  aria-label="Remove {f.name}"
                 >
+                  <Icon name="close" class="size-4" />
+                </button>
               </li>
             {/each}
           </ul>
@@ -236,17 +244,19 @@
             class="btn-secondary text-red-600 dark:text-red-400"
             onclick={remove}
             disabled={busy}
-            aria-label="Delete"><Icon name="trash" /></button
+            aria-label="Delete"
           >
+            <Icon name="trash" />
+          </button>
         {/if}
         {#if current}
-          <button type="button" class="btn-secondary" onclick={() => (editing = false)}
-            >Cancel</button
-          >
+          <button type="button" class="btn-secondary" onclick={() => (editing = false)}>
+            Cancel
+          </button>
         {/if}
-        <button class="btn-primary flex-1" disabled={busy}
-          >{busy ? 'Saving…' : current ? 'Save' : 'Add'}</button
-        >
+        <button class="btn-primary flex-1" disabled={busy}>
+          {busy ? 'Saving…' : current ? 'Save' : 'Add'}
+        </button>
       </div>
     </form>
   {:else if current}
@@ -259,8 +269,10 @@
                 class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-400"
                 href={part.href}
                 target={part.href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer">{part.text}</a
-              >{:else}{part.text}{/if}{/each}
+                rel="noopener noreferrer"
+              >
+                {part.text}
+              </a>{:else}{part.text}{/if}{/each}
         </p>
       {:else}
         <p class="text-sm text-zinc-500">Nothing written yet.</p>
@@ -288,10 +300,11 @@
               href={fileUrl(current, name)}
               target="_blank"
               rel="noopener noreferrer"
-              ><Icon name="clip" class="size-4 text-zinc-400" /><span class="truncate"
-                >{fileLabel(name)}</span
-              ></a
             >
+              <Icon name="clip" class="size-4 text-zinc-400" /><span class="truncate">
+                {fileLabel(name)}
+              </span>
+            </a>
           {/each}
         </div>
       {/if}
@@ -309,19 +322,23 @@
             aria-label="Private link"
           />
           <div class="flex flex-wrap gap-2">
-            <button class="btn-primary gap-1.5 px-3 py-2 text-sm" onclick={shareIt}
-              ><Icon name="send" class="size-4" />Send the link</button
-            >
+            <button class="btn-primary gap-1.5 px-3 py-2 text-sm" onclick={shareIt}>
+              <Icon name="send" class="size-4" />Send the link
+            </button>
             <a
               class="btn-secondary px-3 py-2 text-sm"
               href={link.url}
               target="_blank"
-              rel="noopener noreferrer">Preview <Icon name="external" class="ml-1 size-3.5" /></a
+              rel="noopener noreferrer"
             >
+              Preview <Icon name="external" class="ml-1 size-3.5" />
+            </a>
             <button
               class="btn-secondary px-3 py-2 text-sm text-red-600 dark:text-red-400"
-              onclick={() => getLink('DELETE')}>Stop sharing</button
+              onclick={() => getLink('DELETE')}
             >
+              Stop sharing
+            </button>
           </div>
           {#if !link.public}
             <p class="text-xs text-zinc-500">
@@ -334,16 +351,19 @@
             Anyone with the private link can read this page and see its files, without an account.
             You can stop it working at any time.
           </p>
-          <button class="btn-secondary self-start px-3 py-2 text-sm" onclick={() => getLink('POST')}
-            >Make a private link</button
+          <button
+            class="btn-secondary self-start px-3 py-2 text-sm"
+            onclick={() => getLink('POST')}
           >
+            Make a private link
+          </button>
         {/if}
         {#if shareMessage}<p class="text-sm text-zinc-500" role="status">{shareMessage}</p>{/if}
       </section>
 
-      <button class="btn-secondary gap-1.5" onclick={edit}
-        ><Icon name="edit" class="size-4" />Edit</button
-      >
+      <button class="btn-secondary gap-1.5" onclick={edit}>
+        <Icon name="edit" class="size-4" />Edit
+      </button>
     </div>
   {/if}
 </Sheet>

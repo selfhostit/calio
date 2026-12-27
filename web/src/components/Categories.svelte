@@ -127,8 +127,10 @@
             class="grid size-9 place-items-center rounded-xl border transition {icon === x
               ? LOOKS[color].chip
               : 'border-zinc-200 text-zinc-500 dark:border-zinc-700'}"
-            onclick={() => (icon = x)}><Icon name={x} class="size-4.5" /></button
+            onclick={() => (icon = x)}
           >
+            <Icon name={x} class="size-4.5" />
+          </button>
         {/each}
       </div>
     </div>
@@ -137,9 +139,9 @@
       <select bind:value={kind}>
         {#each BEHAVIOURS as b (b.kind)}<option value={b.kind}>{b.label}</option>{/each}
       </select>
-      <span class="text-xs font-normal text-zinc-500"
-        >{BEHAVIOURS.find((b) => b.kind === kind)?.hint}</span
-      >
+      <span class="text-xs font-normal text-zinc-500">
+        {BEHAVIOURS.find((b) => b.kind === kind)?.hint}
+      </span>
     </label>
     {#if error}<p class="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>{/if}
     <div class="flex gap-2">
@@ -148,15 +150,17 @@
           type="button"
           class="btn-secondary px-3 py-2 text-red-600 dark:text-red-400"
           onclick={() => remove(c)}
-          aria-label="Delete {c.name}"><Icon name="trash" class="size-4" /></button
+          aria-label="Delete {c.name}"
         >
+          <Icon name="trash" class="size-4" />
+        </button>
       {/if}
-      <button type="button" class="btn-secondary px-3 py-2 text-sm" onclick={() => (open = null)}
-        >Cancel</button
-      >
-      <button class="btn-primary flex-1 px-3 py-2 text-sm" disabled={busy}
-        >{c ? 'Save' : 'Add'}</button
-      >
+      <button type="button" class="btn-secondary px-3 py-2 text-sm" onclick={() => (open = null)}>
+        Cancel
+      </button>
+      <button class="btn-primary flex-1 px-3 py-2 text-sm" disabled={busy}>
+        {c ? 'Save' : 'Add'}
+      </button>
     </div>
   </form>
 {/snippet}
@@ -181,15 +185,17 @@
             <span
               class="grid size-9 shrink-0 place-items-center rounded-xl {look.tile} {c.enabled
                 ? ''
-                : 'opacity-50'}"><Icon name={c.icon} class="size-4.5" /></span
+                : 'opacity-50'}"
             >
+              <Icon name={c.icon} class="size-4.5" />
+            </span>
             <span class="min-w-0 flex-1">
-              <span class="block truncate font-medium {c.enabled ? '' : 'text-zinc-400'}"
-                >{c.name}</span
-              >
-              <span class="block text-xs text-zinc-500"
-                >{BEHAVIOURS.find((b) => b.kind === c.kind)?.label}</span
-              >
+              <span class="block truncate font-medium {c.enabled ? '' : 'text-zinc-400'}">
+                {c.name}
+              </span>
+              <span class="block text-xs text-zinc-500">
+                {BEHAVIOURS.find((b) => b.kind === c.kind)?.label}
+              </span>
             </span>
           </button>
           <input
@@ -211,9 +217,9 @@
     {/if}
   </ul>
   {#if open !== 'new'}
-    <button class="btn-secondary gap-1.5 self-start px-3 py-2 text-sm" onclick={() => edit(null)}
-      ><Icon name="plus" class="size-4" />Add a category</button
-    >
+    <button class="btn-secondary gap-1.5 self-start px-3 py-2 text-sm" onclick={() => edit(null)}>
+      <Icon name="plus" class="size-4" />Add a category
+    </button>
   {/if}
   {#if error && !open}<p class="text-sm text-red-600 dark:text-red-400" role="alert">
       {error}

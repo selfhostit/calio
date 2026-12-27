@@ -55,11 +55,11 @@
     <span class="flex items-center gap-2">
       <span class="truncate font-semibold">{entry.title}</span>
       {#if entry.repeat}<Icon name="repeat" class="size-3.5 shrink-0 text-zinc-400" />{/if}
-      <span class="sr-only"
-        >({look.name}{entry.repeat
+      <span class="sr-only">
+        ({look.name}{entry.repeat
           ? ', ' + REPEATS.find((r) => r.repeat === entry.repeat)?.label.toLowerCase()
-          : ''})</span
-      >
+          : ''})
+      </span>
     </span>
     <span
       class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400"
@@ -71,27 +71,31 @@
           href={mapLink(entry.location)}
           target="_blank"
           rel="noopener noreferrer"
-          ><Icon name="pin" class="size-3.5 shrink-0" /><span class="truncate"
-            >{placeLabel(entry.location)}</span
-          ></a
         >
+          <Icon name="pin" class="size-3.5 shrink-0" /><span class="truncate">
+            {placeLabel(entry.location)}
+          </span>
+        </a>
       {/if}
     </span>
     {#if status || progress || packed || toBuy}
       <span class="mt-1 flex flex-wrap gap-1.5 text-xs font-medium">
         {#if progress}<span
             class="rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-            >{progress}</span
-          >{/if}
+          >
+            {progress}
+          </span>{/if}
         {#if status}<span class="rounded-full px-2 py-0.5 {status.cls}">{status.text}</span>{/if}
         {#if packed}<span
             class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-            ><Icon name="check" class="size-3" />{packed}</span
-          >{/if}
+          >
+            <Icon name="check" class="size-3" />{packed}
+          </span>{/if}
         {#if toBuy}<span
             class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-            ><Icon name="cart" class="size-3" />{toBuy}<span class="sr-only"> bought</span></span
-          >{/if}
+          >
+            <Icon name="cart" class="size-3" />{toBuy}<span class="sr-only"> bought</span>
+          </span>{/if}
       </span>
     {/if}
   </span>
