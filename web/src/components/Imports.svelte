@@ -107,9 +107,9 @@
       {#each calendar.subscriptions as s (s.id)}
         {@const look = calendar.look({ kind: 'event', category: s.category })}
         <li class="flex items-center gap-3 py-2">
-          <span class="grid size-8 shrink-0 place-items-center rounded-full {look.chip}"
-            ><Icon name="repeat" class="size-4" /></span
-          >
+          <span class="grid size-8 shrink-0 place-items-center rounded-full {look.chip}">
+            <Icon name="repeat" class="size-4" />
+          </span>
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-semibold">{s.name}</p>
             {#if s.error}
@@ -126,17 +126,17 @@
             onclick={() => update(s.id)}
             disabled={refreshing === s.id}
             aria-label="Update {s.name} now"
-            ><Icon
-              name="repeat"
-              class="size-4 {refreshing === s.id ? 'animate-spin' : ''}"
-            /></button
           >
+            <Icon name="repeat" class="size-4 {refreshing === s.id ? 'animate-spin' : ''}" />
+          </button>
           {#if s.created_by === session.user?.id || session.isOwner}
             <button
               class="grid size-8 place-items-center rounded-full text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
               onclick={() => remove(s.id, s.name)}
-              aria-label="Remove {s.name}"><Icon name="trash" class="size-4" /></button
+              aria-label="Remove {s.name}"
             >
+              <Icon name="trash" class="size-4" />
+            </button>
           {/if}
         </li>
       {/each}
@@ -147,19 +147,23 @@
     <button
       class="{mode === 'link' ? 'btn-primary' : 'btn-secondary'} px-3 py-2 text-sm"
       onclick={() => open('link')}
-      aria-expanded={mode === 'link'}>Add a calendar link</button
+      aria-expanded={mode === 'link'}
     >
+      Add a calendar link
+    </button>
     <button
       class="{mode === 'file' ? 'btn-primary' : 'btn-secondary'} px-3 py-2 text-sm"
       onclick={() => open('file')}
-      aria-expanded={mode === 'file'}>Import a file</button
+      aria-expanded={mode === 'file'}
     >
+      Import a file
+    </button>
   </div>
 
   {#snippet categoryPicker()}
     {#if choices.length > 1}
-      <label
-        >Put its events in
+      <label>
+        Put its events in
         <select bind:value={category}>
           {#each choices as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
         </select>
@@ -169,8 +173,8 @@
 
   {#if mode === 'link'}
     <form class="flex flex-col gap-3" onsubmit={addLink}>
-      <label
-        >Calendar link
+      <label>
+        Calendar link
         <input
           bind:value={url}
           type="url"
@@ -180,26 +184,26 @@
           autocomplete="off"
         />
       </label>
-      <label
-        >Name <input
+      <label>
+        Name <input
           bind:value={name}
           maxlength="80"
           placeholder="Optional, like Work or School holidays"
-        /></label
-      >
+        />
+      </label>
       {@render categoryPicker()}
       <p class="text-xs text-zinc-500">
         Calio checks it every half hour. Changes there replace the title, times, place and notes
         here; sitters, lists and comments you add stay.
       </p>
-      <button class="btn-primary self-start" disabled={busy}
-        >{busy ? 'Fetching…' : 'Add calendar'}</button
-      >
+      <button class="btn-primary self-start" disabled={busy}>
+        {busy ? 'Fetching…' : 'Add calendar'}
+      </button>
     </form>
   {:else if mode === 'file'}
     <form class="flex flex-col gap-3" onsubmit={addFile}>
-      <label
-        >Calendar file (.ics)
+      <label>
+        Calendar file (.ics)
         <input
           type="file"
           accept=".ics,.ical,.ifb,.icalendar,text/calendar"
@@ -212,9 +216,9 @@
         A one-time copy. Importing the same file again updates its events instead of adding them
         twice.
       </p>
-      <button class="btn-primary self-start" disabled={busy || !file}
-        >{busy ? 'Importing…' : 'Import'}</button
-      >
+      <button class="btn-primary self-start" disabled={busy || !file}>
+        {busy ? 'Importing…' : 'Import'}
+      </button>
     </form>
   {/if}
 

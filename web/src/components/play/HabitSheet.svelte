@@ -80,8 +80,10 @@
           class="grid size-10 place-items-center rounded-xl border transition {icon === x
             ? 'border-amber-400 bg-amber-100 text-amber-800 dark:border-amber-500/60 dark:bg-amber-400/20 dark:text-amber-200'
             : 'border-zinc-200 text-zinc-500 dark:border-zinc-700'}"
-          onclick={() => (icon = x)}><Icon name={x} class="size-5" /></button
+          onclick={() => (icon = x)}
         >
+          <Icon name={x} class="size-5" />
+        </button>
       {/each}
     </div>
 
@@ -97,8 +99,10 @@
             )
               ? 'border-amber-400 bg-amber-100 text-amber-800 dark:border-amber-500/60 dark:bg-amber-400/20 dark:text-amber-200'
               : 'border-zinc-200 text-zinc-500 dark:border-zinc-700'}"
-            onclick={() => toggleDay(w.day)}>{w.label}</button
+            onclick={() => toggleDay(w.day)}
           >
+            {w.label}
+          </button>
         {/each}
       </div>
     </fieldset>
@@ -132,15 +136,17 @@
           class="btn-secondary gap-2"
           disabled={busy}
           onclick={() => run(() => play.skip(h, !skipped))}
-          ><Icon name="skip" class="size-4" />{skipped ? 'Not skipping' : 'Skip today'}</button
         >
+          <Icon name="skip" class="size-4" />{skipped ? 'Not skipping' : 'Skip today'}
+        </button>
         <button
           type="button"
           class="btn-secondary gap-2 text-red-600 dark:text-red-400"
           disabled={busy}
           onclick={() => run(() => play.archive(h))}
-          ><Icon name="trash" class="size-4" />Remove</button
         >
+          <Icon name="trash" class="size-4" />Remove
+        </button>
       </div>
     {/if}
   </form>

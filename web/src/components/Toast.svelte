@@ -25,14 +25,17 @@
         <button
           class="inline-flex shrink-0 items-center gap-1 rounded-xl px-3 py-1.5 font-semibold text-brand-400 hover:bg-white/10 dark:text-brand-700 dark:hover:bg-zinc-900/10"
           onclick={() => (toasts.dismiss(toast.id), action.run())}
-          ><Icon name="undo" class="size-4" />{action.label}</button
         >
+          <Icon name="undo" class="size-4" />{action.label}
+        </button>
       {/if}
       <button
         class="grid size-8 shrink-0 place-items-center rounded-full text-white/60 hover:bg-white/10 dark:text-zinc-500 dark:hover:bg-zinc-900/10"
         onclick={() => toasts.dismiss(toast.id)}
-        aria-label="Dismiss"><Icon name="close" class="size-4" /></button
+        aria-label="Dismiss"
       >
+        <Icon name="close" class="size-4" />
+      </button>
     </div>
   {/each}
 </div>

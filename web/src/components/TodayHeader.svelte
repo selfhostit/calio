@@ -40,9 +40,9 @@
         class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-zinc-200 bg-white py-1 pr-3 pl-1.5 text-sm font-medium hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800"
         onclick={() => sheets.open(e)}
       >
-        <span class="grid size-5 place-items-center rounded-full {look.tile}"
-          ><Icon name={look.icon} class="size-3.5" /></span
-        >
+        <span class="grid size-5 place-items-center rounded-full {look.tile}">
+          <Icon name={look.icon} class="size-3.5" />
+        </span>
         <span class="truncate">{e.title}</span>
       </button>
     {/each}

@@ -62,15 +62,17 @@
             onchange={() => toggle(i)}
             aria-label={item.text}
           />
-          <span class="flex-1 text-sm {item.done ? 'text-zinc-400 line-through' : ''}"
-            >{item.text}</span
-          >
+          <span class="flex-1 text-sm {item.done ? 'text-zinc-400 line-through' : ''}">
+            {item.text}
+          </span>
           <button
             type="button"
             class="grid size-7 place-items-center rounded-full text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
             onclick={() => remove(i)}
-            aria-label="Remove {item.text}"><Icon name="close" class="size-3.5" /></button
+            aria-label="Remove {item.text}"
           >
+            <Icon name="close" class="size-3.5" />
+          </button>
         </li>
       {/each}
     </ul>
@@ -80,8 +82,10 @@
         <button
           type="button"
           class="rounded-full border border-zinc-300 px-3 py-1.5 text-sm text-zinc-600 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-          onclick={() => use(s.items)}>{s.label}</button
+          onclick={() => use(s.items)}
         >
+          {s.label}
+        </button>
       {/each}
     </div>
   {/if}
@@ -97,8 +101,8 @@
         }
       }}
     />
-    <button type="button" class="btn-secondary shrink-0 px-3" onclick={add} aria-label="Add item"
-      ><Icon name="plus" /></button
-    >
+    <button type="button" class="btn-secondary shrink-0 px-3" onclick={add} aria-label="Add item">
+      <Icon name="plus" />
+    </button>
   </div>
 </div>

@@ -61,9 +61,9 @@
         {user.email}{session.isOwner ? ' · owner' : ''}
       </p>
     </div>
-    <button class="btn-secondary px-3 py-2 text-sm" onclick={() => session.logout()}
-      >Sign out</button
-    >
+    <button class="btn-secondary px-3 py-2 text-sm" onclick={() => session.logout()}>
+      Sign out
+    </button>
   </div>
   {#if open}
     <form class="flex flex-col gap-4" onsubmit={change}>
@@ -97,20 +97,21 @@
       {/if}
       {#if error}<p class="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>{/if}
       <div class="flex gap-2">
-        <button class="btn-primary flex-1" disabled={busy}
-          >{busy ? 'Saving…' : 'Change password'}</button
-        >
+        <button class="btn-primary flex-1" disabled={busy}>
+          {busy ? 'Saving…' : 'Change password'}
+        </button>
         <button
           type="button"
           class="btn-secondary"
           onclick={() => ((open = false), (error = ''), (current = password = again = ''))}
-          >Cancel</button
         >
+          Cancel
+        </button>
       </div>
     </form>
   {:else}
-    <button class="btn-secondary self-start px-3 py-2 text-sm" onclick={() => (open = true)}
-      >Change password</button
-    >
+    <button class="btn-secondary self-start px-3 py-2 text-sm" onclick={() => (open = true)}>
+      Change password
+    </button>
   {/if}
 </section>

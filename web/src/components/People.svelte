@@ -133,9 +133,9 @@
 
 <Sheet title="People" {onclose}>
   <div class="flex flex-col gap-4 pt-1" bind:this={top}>
-    <button class="btn-secondary self-start px-3 py-2 text-sm" onclick={onback}
-      >Back to settings</button
-    >
+    <button class="btn-secondary self-start px-3 py-2 text-sm" onclick={onback}>
+      Back to settings
+    </button>
 
     {#if invite}
       <section class="card flex flex-col gap-3 border-brand-500 dark:border-brand-400">
@@ -180,13 +180,15 @@
             </div>
             {#if !you && person.role !== 'owner'}
               <div class="flex gap-2 pl-12">
-                <button class="btn-secondary px-3 py-2 text-sm" onclick={() => reset(person)}
-                  >New password</button
-                >
+                <button class="btn-secondary px-3 py-2 text-sm" onclick={() => reset(person)}>
+                  New password
+                </button>
                 <button
                   class="btn-secondary px-3 py-2 text-sm text-red-600 dark:text-red-400"
-                  onclick={() => remove(person)}>Remove</button
+                  onclick={() => remove(person)}
                 >
+                  Remove
+                </button>
               </div>
             {/if}
           </li>

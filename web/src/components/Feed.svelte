@@ -62,8 +62,10 @@
           class="btn-secondary px-3 py-2 text-sm"
           href={google}
           target="_blank"
-          rel="noopener noreferrer">Add to Google <Icon name="external" class="ml-1 size-3.5" /></a
+          rel="noopener noreferrer"
         >
+          Add to Google <Icon name="external" class="ml-1 size-3.5" />
+        </a>
       {/if}
     </div>
     {#if !link.public}
@@ -76,12 +78,14 @@
     <button
       class="self-start text-xs text-zinc-500 underline underline-offset-2"
       onclick={() => get(true)}
-      disabled={busy}>Make a new link</button
+      disabled={busy}
     >
+      Make a new link
+    </button>
   {:else}
-    <button class="btn-primary self-start" onclick={() => get()} disabled={busy}
-      >{busy ? '…' : 'Get my feed link'}</button
-    >
+    <button class="btn-primary self-start" onclick={() => get()} disabled={busy}>
+      {busy ? '…' : 'Get my feed link'}
+    </button>
   {/if}
   {#if message}<p class="text-sm text-zinc-500" role="status">{message}</p>{/if}
 </section>

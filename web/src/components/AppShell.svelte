@@ -64,10 +64,11 @@
           ? 'bg-white shadow-sm dark:bg-zinc-700'
           : 'text-zinc-500'}"
         onclick={() => (view = t.v)}
-        ><Icon name={t.icon} class="size-4" /><span class={view === t.v ? '' : 'max-sm:sr-only'}
-          >{t.label}</span
-        ></button
       >
+        <Icon name={t.icon} class="size-4" /><span class={view === t.v ? '' : 'max-sm:sr-only'}>
+          {t.label}
+        </span>
+      </button>
     {/each}
   </div>
 {/snippet}

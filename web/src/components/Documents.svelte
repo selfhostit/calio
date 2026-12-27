@@ -38,8 +38,9 @@
         {:else}
           <span
             class="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-700 dark:text-brand-400"
-            ><Icon name={d.icon || 'doc'} /></span
           >
+            <Icon name={d.icon || 'doc'} />
+          </span>
         {/if}
         <span class="flex min-w-0 flex-1 flex-col gap-0.5">
           <span class="flex items-center gap-2">
@@ -47,18 +48,19 @@
             {#if d.shared}
               <span
                 class="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-300"
-                ><Icon name="share" class="size-3" />Shared</span
               >
+                <Icon name="share" class="size-3" />Shared
+              </span>
             {/if}
           </span>
           {#if preview(d)}
             <span class="line-clamp-2 text-sm text-zinc-500 dark:text-zinc-400">{preview(d)}</span>
           {/if}
           {#if d.files?.length}
-            <span class="inline-flex items-center gap-1 text-xs text-zinc-400"
-              ><Icon name="clip" class="size-3" />{d.files.length}
-              {d.files.length === 1 ? 'file' : 'files'}</span
-            >
+            <span class="inline-flex items-center gap-1 text-xs text-zinc-400">
+              <Icon name="clip" class="size-3" />{d.files.length}
+              {d.files.length === 1 ? 'file' : 'files'}
+            </span>
           {/if}
         </span>
       </button>
@@ -69,16 +71,19 @@
     <div class="flex gap-2">
       <span
         class="grid size-12 -rotate-6 place-items-center rounded-2xl bg-amber-50 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300"
-        ><Icon name="paw" /></span
       >
+        <Icon name="paw" />
+      </span>
       <span
         class="grid size-12 place-items-center rounded-2xl bg-brand-500/10 text-brand-700 dark:text-brand-400"
-        ><Icon name="doc" /></span
       >
+        <Icon name="doc" />
+      </span>
       <span
         class="grid size-12 rotate-6 place-items-center rounded-2xl bg-sky-50 text-sky-600 dark:bg-sky-400/10 dark:text-sky-300"
-        ><Icon name="home" /></span
       >
+        <Icon name="home" />
+      </span>
     </div>
     <p class="mt-2 text-lg font-semibold">No documents yet</p>
     <p class="max-w-sm text-sm text-zinc-500">

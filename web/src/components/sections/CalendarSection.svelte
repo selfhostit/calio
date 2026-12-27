@@ -41,8 +41,10 @@
       'all'
         ? 'border-zinc-300 bg-zinc-100 text-zinc-900 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100'
         : 'border-zinc-300 text-zinc-600 dark:border-zinc-700 dark:text-zinc-300'}"
-      onclick={() => (filter = 'all')}>All</button
+      onclick={() => (filter = 'all')}
     >
+      All
+    </button>
     {#each chips as c (c.id)}
       {@const look = calendar.look({ kind: c.kind, category: c.id })}
       <button
